@@ -133,3 +133,41 @@ class DietaryRecipe(Recipe):
 
     def __str__(self):
         return f"[{self.diet_type}] {super().__str__()}"
+# 
+import pytest
+from main import Ingredient
+
+
+def test_create_ingredient():
+    ingredient = Ingredient("Мука", 500, "г")
+
+    assert ingredient.name == "Мука"
+    assert ingredient.quantity == 500.0
+    assert ingredient.unit == "г"
+
+
+def test_str():
+    ingredient = Ingredient("Мука", 500, "г")
+
+    assert str(ingredient) == "Мука: 500.0 г"
+
+
+def test_equal_ingredients():
+    ing1 = Ingredient("Мука", 500, "г")
+    ing2 = Ingredient("Мука", 1000, "г")
+
+    assert ing1 == ing2
+
+
+def test_not_equal_name():
+    ing1 = Ingredient("Мука", 500, "г")
+    ing2 = Ingredient("Сахар", 500, "г")
+
+    assert ing1 != ing2
+
+
+def test_not_equal_unit():
+    ing1 = Ingredient("Мука", 500, "г")
+    ing2 = Ingredient("Мука", 500, "кг")
+
+    assert ing1 != ing2
