@@ -171,3 +171,56 @@ def test_not_equal_unit():
     ing2 = Ingredient("Мука", 500, "кг")
 
     assert ing1 != ing2
+# 
+def test_create_recipe():
+    recipe = Recipe("Пицца")
+
+    assert recipe.title == "Пицца"
+    assert recipe.ingredients == []
+
+
+def test_add_new_ingredient():
+    recipe = Recipe("Пицца")
+    ingredient = Ingredient("Мука", 500, "г")
+
+    recipe.add_ingredient(ingredient)
+
+    assert len(recipe.ingredients) == 1
+    assert recipe.ingredients[0] == ingredient
+
+
+def test_add_same_ingredient():
+    recipe = Recipe("Пицца")
+
+    recipe.add_ingredient(Ingredient("Мука", 500, "г"))
+    recipe.add_ingredient(Ingredient("Мука", 200, "г"))
+
+    assert len(recipe.ingredients) == 1
+    assert recipe.ingredients[0].quantity == 700
+
+
+def test_scale_recipe():
+    recipe = Recipe("Пицца")
+    recipe.add_ingredient(Ingredient("Мука", 500, "г"))
+
+    new_recipe = recipe.scale(2)
+
+    assert new_recipe is not recipe
+    assert new_recipe.ingredients[0].quantity == 1000
+    assert recipe.ingredients[0].quantity == 500
+
+
+def test_scale_invalid_ratio():
+    recipe = Recipe("Пицца")
+
+    with pytest.raises(ValueError):
+        recipe.scale(0)
+
+
+def test_recipe_len():
+    recipe = Recipe("Пицца")
+
+    recipe.add_ingredient(Ingredient("Мука", 500, "г"))
+    recipe.add_ingredient(Ingredient("Сыр", 200, "г"))
+
+    assert len(recipe) == 2
