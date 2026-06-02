@@ -224,3 +224,93 @@ def test_recipe_len():
     recipe.add_ingredient(Ingredient("Сыр", 200, "г"))
 
     assert len(recipe) == 2
+# 
+def test_add_recipe():
+    shopping = ShoppingList()
+
+    recipe = Recipe("Пицца")
+    recipe.add_ingredient(Ingredient("Мука", 500, "г"))
+
+    shopping.add_recipe(recipe, 2)
+
+    assert len(shopping._items) == 1
+
+
+def test_add_recipe_invalid_portions():
+    shopping = ShoppingList()
+
+    recipe = Recipe("Пицца")
+
+    with pytest.raises(ValueError):
+        shopping.add_recipe(recipe, 0)
+
+
+def test_remove_recipe():
+    shopping = ShoppingList()
+
+    recipe = Recipe("Пицца")
+    recipe.add_ingredient(Ingredient("Мука", 500, "г"))
+
+    shopping.add_recipe(recipe, 1)
+    shopping.remove_recipe("Пицца")
+
+    assert len(shopping._items) == 0
+
+
+def test_remove_recipe_not_exists():
+    shopping = ShoppingList()
+
+    shopping.remove_recipe("Не существует")
+
+    assert len(shopping._items) == 0
+
+
+def test_get_list_sum():
+    shopping = ShoppingList()
+
+    recipe1 = Recipe("Пицца")
+    recipe1.add_ingredient(Ingredient("Мука", 500, "г"))
+
+    recipe2 = Recipe("Хлеб")
+    recipe2.add_ingredient(Ingredient("Мука", 300, "г"))
+
+    shopping.add_recipe(recipe1, 1)
+    shopping.add_recipe(recipe2, 1)
+
+    result = shopping.get_list()
+
+    assert result[0].quantity == 800
+
+
+def test_get_list_sorted():
+    shopping = ShoppingList()
+
+    recipe = Recipe("Пицца")
+    recipe.add_ingredient(Ingredient("Сыр", 200, "г"))
+    recipe.add_ingredient(Ingredient("Мука", 500, "г"))
+
+    shopping.add_recipe(recipe, 1)
+
+    result = shopping.get_list()
+
+    assert result[0].name == "Мука"
+
+
+def test_add_shopping_lists():
+    list1 = ShoppingList()
+    list2 = ShoppingList()
+
+    recipe1 = Recipe("Пицца")
+    recipe1.add_ingredient(Ingredient("Мука", 500, "г"))
+
+    recipe2 = Recipe("Хлеб")
+    recipe2.add_ingredient(Ingredient("Сахар", 100, "г"))
+
+    list1.add_recipe(recipe1, 1)
+    list2.add_recipe(recipe2, 1)
+
+    new_list = list1 + list2
+
+    assert len(new_list._items) == 2
+    assert len(list1._items) == 1
+    assert len(list2._items) == 1
